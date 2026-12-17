@@ -20,7 +20,7 @@
         <td>{{ data.id }}</td>
         <td>{{ data.title|upper }}</td>
         <td>{{ data.overview }}</td>
-        <td><img style='width: 100px;' src='https://image.tmdb.org/t/p/w500{{ data.poster_path }}'/></td>
+        <td><a href="./movie/{{ data.id }}"><img style='width: 100px;' alt='Affiche du film {{ data.title|escape }}' src='https://image.tmdb.org/t/p/w500{{ data.poster_path }}'/></a></td>
     </tr>
     {% endfor %}
     </table>

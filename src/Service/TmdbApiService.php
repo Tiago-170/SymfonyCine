@@ -73,10 +73,7 @@ class TmdbApiService
 
         return $json;
     }
-    /**
-     * @return array
-     */
-    public function searchById(int $id): array
+    public function searchById(int $id): \stdClass
     {
         $ch = curl_init();
 
@@ -99,10 +96,25 @@ class TmdbApiService
         ]);
 
         $resultat_curl = curl_exec($ch);
+        if ($resultat_curl === false) {
+            $error = curl_error($ch);
+            curl_close($ch);
 
-        // 2. On transforme le résultat de cURL en un objet JSON utilisable
-        $json = json_decode($resultat_curl);
+            throw new \RuntimeException('TMDB request failed: ' . $error);
+        }
 
-        return $json;
+        $statusCode = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+        curl_close($ch);
+
+        if ($statusCode >= 400) {
+            throw new \RuntimeException('TMDB returned HTTP status ' . $statusCode);
+        }
+
+        $movie = json_decode($resultat_curl, false, 512, JSON_THROW_ON_ERROR);
+        if (!$movie instanceof \stdClass) {
+            throw new \UnexpectedValueException('TMDB returned an invalid movie response.');
+        }
+
+        return $movie;
     }
 }

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+
+<title>{{ movie.title }} | SymfonyCine</title>
+
+{% block body %}
+<main>
+    <a href="{{ path('app_movie_index') }}">Retour aux films</a>
+
+    <article>
+        <h1>{{ movie.title }}</h1>
+
+        {% if movie.poster_path %}
+            <img
+                src="https://image.tmdb.org/t/p/w500{{ movie.poster_path }}"
+                alt="Affiche du film {{ movie.title }}"
+                style="max-width: 300px;"
+            >
+        {% endif %}
+
+        {% if movie.release_date %}
+            <p>Date de sortie : {{ movie.release_date }}</p>
+        {% endif %}
+        
+    </article>
+</main>
+{% endblock %}

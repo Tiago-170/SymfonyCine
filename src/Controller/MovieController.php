@@ -28,10 +28,10 @@ class MovieController extends AbstractController
     {
         $tmdb = new TmdbApiService();
 
-        $search = $tmdb->searchById($id);
+        $movie = $tmdb->searchById($id);
 
-        return $this->render('movie/index.html.twig', [
-            'datas' => $search->results
+        return $this->render('movie/show.html.twig', [
+            'movie' => $movie
         ]);
     }
 
@@ -47,7 +47,7 @@ class MovieController extends AbstractController
         ]);
     }
 
-    #[Route('/movie/new', name: 'app_movie_new', methods: ['GET', 'POST'])]
+    #[Route('/movie/new/', name: 'app_movie_new', methods: ['GET', 'POST'])]
     public function new(): JsonResponse
     {
         return $this->json([
